@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "disponivel": false,
+    "nome": "Torta de limão",
+    "preco": 16.9,
+    "categoriaId": 2
+  }
+]
