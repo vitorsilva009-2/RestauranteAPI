@@ -1,0 +1,144 @@
+/* src/index.css
+   Estilo base do projeto.
+   Para um visual mais elaborado: ajuste as variáveis de :root
+   e depois refine cada seção abaixo. */
+
+/* ========== 1. VARIÁVEIS (design tokens) ========== */
+:root {
+  /* cores */
+  --cor-primaria: #b45309;
+  --cor-texto: #1f2937;
+  --cor-texto-suave: #4b5563;
+  --cor-fundo: #faf7f2;
+  --cor-superficie: #ffffff;
+  --cor-borda: #e5e0d8;
+  --cor-perigo: #b91c1c;
+  --cor-sucesso: #166534;
+
+  /* espaçamento e forma */
+  --espaco-1: 0.5rem;
+  --espaco-2: 1rem;
+  --espaco-3: 1.5rem;
+  --raio: 8px;
+
+  /* tipografia */
+  --fonte: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* ========== 2. RESET E BASE ========== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  line-height: 1.5;
+}
+
+h1 { margin: 0; font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+
+.container { max-width: 960px; margin: 0 auto; padding: 0 var(--espaco-2); }
+.muted { margin: 0; font-size: 0.9rem; color: var(--cor-texto-suave); }
+
+/* ========== 3. LAYOUT (components/Layout.jsx) ========== */
+.topo { background: var(--cor-superficie); border-bottom: 1px solid var(--cor-borda); }
+.topo-conteudo {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: var(--espaco-1);
+  padding-block: var(--espaco-1);
+}
+nav { display: flex; gap: 0.25rem; }
+nav a { padding: 0.4rem 0.8rem; border-radius: 6px; color: inherit; text-decoration: none; }
+nav a.active { background: var(--cor-primaria); color: #fff; }
+
+.cabecalho-pagina {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: var(--espaco-1);
+  margin: var(--espaco-3) 0 var(--espaco-2);
+}
+
+/* ========== 4. BOTÕES E CHIPS ========== */
+.btn {
+  font: inherit; cursor: pointer;
+  padding: 0.45rem 0.9rem; border-radius: 6px;
+  border: 1px solid var(--cor-borda); background: var(--cor-superficie); color: inherit;
+}
+.btn.primario { background: var(--cor-primaria); border-color: var(--cor-primaria); color: #fff; }
+.btn.perigo { background: var(--cor-perigo); border-color: var(--cor-perigo); color: #fff; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.chip { font: inherit; font-size: 0.85rem; cursor: pointer; border: 0; border-radius: 999px; padding: 0.25rem 0.75rem; }
+.chip.on { background: #dcfce7; color: var(--cor-sucesso); }
+.chip.off { background: #e5e7eb; color: #374151; }
+
+/* ========== 5. TABELAS (Categorias e Pratos) ========== */
+.tabela-wrap {
+  overflow-x: auto; background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda); border-radius: var(--raio);
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--cor-borda); }
+th { font-size: 0.85rem; color: var(--cor-texto-suave); }
+tr:last-child td { border-bottom: 0; }
+
+.acoes { display: flex; gap: var(--espaco-1); justify-content: flex-end; margin-top: var(--espaco-2); }
+td .acoes { margin-top: 0; }
+
+/* ========== 6. FORMULÁRIOS E FILTROS ========== */
+.filtros { display: flex; flex-wrap: wrap; gap: var(--espaco-1); margin-bottom: var(--espaco-2); }
+.filtros > * { flex: 1 1 200px; }
+
+.filtros input, .filtros select,
+.campo input, .campo select, .campo textarea {
+  width: 100%; font: inherit; padding: 0.5rem 0.6rem;
+  border: 1px solid #9ca3af; border-radius: 6px; background: var(--cor-superficie);
+}
+.campo { margin-bottom: var(--espaco-2); }
+.campo label { display: block; margin-bottom: 0.25rem; font-weight: 600; }
+.campo.check label { display: inline-block; margin-right: var(--espaco-1); }
+.campo.check input { width: auto; }
+.erro-campo { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--cor-perigo); }
+
+/* ========== 7. ESTADOS (components/Estado.jsx) ========== */
+.carregando { display: flex; align-items: center; gap: var(--espaco-1); color: var(--cor-texto-suave); }
+.carregando::before {
+  content: ''; width: 1rem; height: 1rem; border-radius: 50%;
+  border: 2px solid var(--cor-borda); border-top-color: var(--cor-primaria);
+  animation: girar 0.8s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.aviso-erro {
+  padding: 0.75rem var(--espaco-2); border-radius: var(--raio);
+  background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
+}
+.aviso-erro p { margin: 0; }
+.aviso-erro .btn { margin-top: var(--espaco-1); }
+
+/* ========== 8. MODAL E AVISOS (Modal.jsx, Feedback.jsx) ========== */
+.overlay {
+  position: fixed; inset: 0; z-index: 10; padding: var(--espaco-2);
+  display: grid; place-items: center; background: rgba(0, 0, 0, 0.45);
+}
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow: auto;
+  padding: var(--espaco-3); border-radius: var(--raio); background: var(--cor-superficie);
+}
+.modal h2 { margin-top: 0; }
+
+.toasts { position: fixed; right: var(--espaco-2); bottom: var(--espaco-2); z-index: 20; display: grid; gap: var(--espaco-1); }
+.toast { padding: 0.7rem var(--espaco-2); border-radius: var(--raio); color: #fff; }
+.toast.sucesso { background: var(--cor-sucesso); }
+.toast.erro { background: var(--cor-perigo); }
+
+/* ========== 9. CARDÁPIO (pages/Cardapio.jsx) ========== */
+.cardapio-categoria {
+  margin-bottom: var(--espaco-2); padding: var(--espaco-2) var(--espaco-3);
+  background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio);
+}
+.cardapio-categoria h2 { margin: 0 0 0.25rem; color: var(--cor-primaria); }
+.itens { list-style: none; margin: 0.75rem 0 0; padding: 0; }
+.itens li { display: flex; justify-content: space-between; gap: var(--espaco-2); padding: 0.6rem 0; border-top: 1px dashed var(--cor-borda); }
+.preco { font-weight: 700; white-space: nowrap; }
