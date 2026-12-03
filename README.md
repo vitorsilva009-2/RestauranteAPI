@@ -253,6 +253,7 @@ back/
 │   │   └── pratos.service.js
 │   ├── utils/
 │   │   ├── AppError.js
+|   |   ├──applySort.js
 │   │   ├── asyncHandler.js
 │   │   ├── normalizar.js
 │   │   └── parseId.js
