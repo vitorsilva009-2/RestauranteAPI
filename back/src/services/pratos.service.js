@@ -2,7 +2,7 @@ import AppError from '../utils/AppError.js'
 import normalizar from '../utils/normalizar.js'
 import * as pratosModel from '../models/pratos.model.js'
 import * as categoriasModel from '../models/categorias.model.js'
-
+import aplicarOrdenacao from '../utils/applySort.js'
 // remove campos internos e anexa { id, nome } da categoria
 function formatar(prato, categoria) {
   const { excluidoEm, ...resto } = prato
@@ -25,15 +25,36 @@ async function obterPrato(id) {
   return prato
 }
 
-export async function listar({ categoriaId, busca, disponivel } = {}) {
+export async function listar({ categoriaId, busca, disponivel, page, limit, sort } = {}) {
+  const pagina = Number(page) || 1                       
+  const porPagina = Math.min(Number(limit) || 20, 100)   
+  const offset = (pagina - 1) * porPagina                
+
   const [pratos, categorias] = await Promise.all([pratosModel.listar(), categoriasModel.listar()])
   const termo = busca ? normalizar(busca) : null
 
-  return pratos
+  // 1) FILTRAR
+  const filtrados = pratos
     .filter((p) => categoriaId === undefined || p.categoriaId === categoriaId)
     .filter((p) => disponivel === undefined || p.disponivel === disponivel)
     .filter((p) => !termo || normalizar(`${p.nome} ${p.descricao ?? ''}`).includes(termo))
     .map((p) => formatar(p, categorias.find((c) => c.id === p.categoriaId)))
+
+  // 2) ORDENAR
+  const ordenados = aplicarOrdenacao(filtrados, sort)
+
+  // 3) PAGINAR
+  const data = ordenados.slice(offset, offset + porPagina)
+
+  return {
+    data,
+    meta: {
+      total: filtrados.length,                           
+      page: pagina,
+      limit: porPagina,
+      totalPages: Math.ceil(filtrados.length / porPagina),
+    },
+  }
 }
 
 export async function obter(id) {

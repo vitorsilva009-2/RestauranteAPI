@@ -12,7 +12,8 @@ import { useFeedback } from '../components/Feedback'
 
 export default function Categorias() {
   const { sucesso, erro } = useFeedback()
-  const { dados: categorias, status, erro: falha, recarregar } = useApi(listarCategorias)
+  const { dados: resposta, status, erro: falha, recarregar } = useApi(listarCategorias)
+  const categorias = resposta?.data
 
   const [formAberto, setFormAberto] = useState(false)
   const [editando, setEditando] = useState(null)

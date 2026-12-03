@@ -13,5 +13,13 @@
     "descricao": "",
     "preco": 9999,
     "categoriaId": 1
+  },
+  {
+    "id": 3,
+    "disponivel": true,
+    "nome": "torrada",
+    "descricao": "pra começar o dia bem",
+    "preco": 10,
+    "categoriaId": 3
   }
 ]

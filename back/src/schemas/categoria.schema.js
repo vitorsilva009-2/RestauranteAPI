@@ -8,3 +8,10 @@ export const categoriaSchema = z.object({
     .max(50, 'O nome deve ter no máximo 50 caracteres.'),
   descricao: z.string().trim().max(200, 'A descrição deve ter no máximo 200 caracteres.').optional(),
 })
+
+export const filtrosCategoriasSchema = z.object({
+  nome: z.string().trim().optional(),
+  page: z.string().optional(),
+  limit: z.string().optional(),
+  sort: z.string().optional(),
+})

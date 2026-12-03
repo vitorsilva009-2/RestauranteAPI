@@ -31,4 +31,7 @@ export const filtrosPratosSchema = z.object({
     .enum(['true', 'false'], { errorMap: () => ({ message: 'disponivel deve ser true ou false.' }) })
     .optional()
     .transform((v) => (v === undefined ? undefined : v === 'true')),
+    page: z.string().optional(),
+    limit: z.string().optional(),
+    sort: z.string().optional(),
 })  

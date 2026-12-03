@@ -19,14 +19,15 @@ export default function Pratos() {
   const buscaAtrasada = useDebounce(filtros.busca, 300)
 
   // lista de pratos: refaz a busca quando o filtro ou a busca mudam
-  const { dados: pratos, status, erro: falha, recarregar } = useApi(
-    (opts) => listarPratos({ categoriaId: filtros.categoriaId, busca: buscaAtrasada }, opts),
-    [filtros.categoriaId, buscaAtrasada],
+  const { dados: resposta, status, erro: falha, recarregar } = useApi(
+  (opts) => listarPratos({ categoriaId: filtros.categoriaId, busca: buscaAtrasada, limit: 100 }, opts),
+  [filtros.categoriaId, buscaAtrasada],
   )
+  const pratos = resposta?.data
 
   // categorias para o filtro e para o formulário
   const { dados: categoriasDados, status: statusCategorias } = useApi(listarCategorias)
-  const categorias = categoriasDados ?? []
+  const categorias = categoriasDados?.data ?? []
 
   const [formAberto, setFormAberto] = useState(false)
   const [editando, setEditando] = useState(null)

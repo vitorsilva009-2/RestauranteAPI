@@ -2,7 +2,8 @@ import * as service from '../services/categorias.service.js'
 import asyncHandler from '../utils/asyncHandler.js'
 import parseId from '../utils/parseId.js'
 
-export const listar = asyncHandler(async (req, res) => res.json(await service.listar()))
+export const listar = asyncHandler(async (req, res) =>
+  res.json(await service.listar(req.valido.query)))
 
 export const obter = asyncHandler(async (req, res) =>
   res.json(await service.obter(parseId(req.params.id))))

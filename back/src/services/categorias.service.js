@@ -2,6 +2,7 @@ import AppError from '../utils/AppError.js'
 import normalizar from '../utils/normalizar.js'
 import * as categoriasModel from '../models/categorias.model.js'
 import * as pratosModel from '../models/pratos.model.js'
+import aplicarOrdenacao from '../utils/applySort.js'
 
 async function garantirNomeUnico(nome, idAtual) {
   const existente = await categoriasModel.buscarPorNome(normalizar(nome), normalizar)
@@ -10,7 +11,29 @@ async function garantirNomeUnico(nome, idAtual) {
   }
 }
 
-export const listar = () => categoriasModel.listar()
+export async function listar({ nome, page, limit, sort } = {}) {
+  const pagina = Number(page) || 1
+  const porPagina = Math.min(Number(limit) || 20, 100)
+  const offset = (pagina - 1) * porPagina
+
+  const todas = await categoriasModel.listar()
+  
+  const filtradas = todas.filter((c) => !nome || normalizar(c.nome).includes(normalizar(nome)))
+
+  const ordenadas = aplicarOrdenacao(filtradas, sort)
+
+  const data = ordenadas.slice(offset, offset + porPagina)
+
+  return {
+    data,
+    meta: {
+      total: filtradas.length,
+      page: pagina,
+      limit: porPagina,
+      totalPages: Math.ceil(filtradas.length / porPagina),
+    },
+  }
+}
 
 export async function obter(id) {
   const categoria = await categoriasModel.buscarPorId(id)

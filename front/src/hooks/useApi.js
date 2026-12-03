@@ -16,7 +16,8 @@ export default function useApi(buscar, deps = []) {
       try {
         const resultado = await buscar({ signal: controller.signal })
         setDados(resultado)
-        setStatus(Array.isArray(resultado) && resultado.length === 0 ? 'empty' : 'success')
+        const lista = Array.isArray(resultado) ? resultado : resultado?.data
+        setStatus(Array.isArray(lista) && lista.length === 0 ? 'empty' : 'success')
       } catch (err) {
         if (err.name === 'AbortError') return // componente desmontado ou filtro mudou
         setErro(mensagemDeErro(err))
