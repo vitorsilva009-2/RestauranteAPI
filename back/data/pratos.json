@@ -1,9 +1,17 @@
 [
   {
     "id": 1,
-    "disponivel": false,
+    "disponivel": true,
     "nome": "Torta de limão",
     "preco": 16.9,
     "categoriaId": 2
+  },
+  {
+    "id": 2,
+    "disponivel": true,
+    "nome": "pizza dourada",
+    "descricao": "",
+    "preco": 9999,
+    "categoriaId": 1
   }
 ]
