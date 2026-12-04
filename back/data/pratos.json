@@ -9,10 +9,10 @@
   {
     "id": 2,
     "disponivel": true,
-    "nome": "pizza dourada",
+    "nome": "Pizza de calabresa",
     "descricao": "",
-    "preco": 9999,
-    "categoriaId": 1
+    "preco": 65,
+    "categoriaId": 2
   },
   {
     "id": 3,
@@ -20,6 +20,23 @@
     "nome": "torrada",
     "descricao": "pra começar o dia bem",
     "preco": 10,
+    "categoriaId": 3,
+    "excluidoEm": "2026-12-03T17:04:09.763Z"
+  },
+  {
+    "id": 4,
+    "disponivel": true,
+    "nome": "Pão de brioche tostado com mel",
+    "descricao": "Um pão simples torrado com mel para iniciar uma experiência incrível",
+    "preco": 13,
+    "categoriaId": 1
+  },
+  {
+    "id": 5,
+    "disponivel": true,
+    "nome": "Pizza de strogonogofe",
+    "descricao": "Pizza de estrogonogofe",
+    "preco": 70,
     "categoriaId": 3
   }
 ]

@@ -38,7 +38,7 @@ export default function PratoForm({ inicial, categorias, onSalvar, onCancelar })
         nome: nome.trim(),
         descricao: descricao.trim(),
         preco: Number(preco),
-        categoriaId: Number(categoriaId),
+        categoriaId,              // string do ObjectId, sem conversão
         disponivel,
       })
     } catch (err) {

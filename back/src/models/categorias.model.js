@@ -1,32 +1,47 @@
-import { readCategorias, updateCategorias, nextId } from '../db.js'
+import mongoose from 'mongoose'
 
-export const listar = () => readCategorias()
+const categoriaSchema = new mongoose.Schema(
+  {
+    nome: { type: String, required: true, trim: true },
+  },
+  {
+    timestamps: true,
+    toJSON: {
+      versionKey: false,
+      transform: (_doc, ret) => {
+        ret.id = ret._id.toString()
+        delete ret._id
+      },
+    },
+  }
+)
+
+const Categoria = mongoose.model('Categoria', categoriaSchema)
+
+const idValido = (id) => mongoose.isValidObjectId(id)
+
+export const listar = () => Categoria.find()
 
 export const buscarPorId = async (id) =>
-  (await readCategorias()).find((c) => c.id === id)
+  idValido(id) ? Categoria.findById(id) : null
 
+// normalizar é uma função JS, então não dá para usá-la dentro da query:
+// buscamos as categorias e comparamos em memória (ok para poucas categorias)
 export const buscarPorNome = async (nomeNormalizado, normalizar) =>
-  (await readCategorias()).find((c) => normalizar(c.nome) === nomeNormalizado)
+  (await Categoria.find()).find((c) => normalizar(c.nome) === nomeNormalizado)
 
-export const criar = (dados) =>
-  updateCategorias((lista) => {
-    const categoria = { id: nextId(lista), ...dados }
-    lista.push(categoria)
-    return categoria
-  })
+export const criar = (dados) => Categoria.create(dados)
 
-export const atualizar = (id, dados) =>
-  updateCategorias((lista) => {
-    const categoria = lista.find((c) => c.id === id)
-    if (!categoria) return null
-    Object.assign(categoria, dados)
-    return categoria
+export const atualizar = async (id, dados) => {
+  if (!idValido(id)) return null
+  return Categoria.findByIdAndUpdate(id, dados, {
+    new: true,
+    runValidators: true,
   })
+}
 
-export const remover = (id) =>
-  updateCategorias((lista) => {
-    const i = lista.findIndex((c) => c.id === id)
-    if (i === -1) return false
-    lista.splice(i, 1)
-    return true
-  })
+export const remover = async (id) => {
+  if (!idValido(id)) return false
+  const { deletedCount } = await Categoria.deleteOne({ _id: id })
+  return deletedCount > 0
+}

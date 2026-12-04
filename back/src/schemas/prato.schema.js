@@ -1,5 +1,8 @@
 import { z } from 'zod'
 
+const objectId = (msg = 'Identificador inválido.') =>
+  z.string({ required_error: msg, invalid_type_error: msg }).regex(/^[0-9a-fA-F]{24}$/, msg)
+
 export const pratoSchema = z.object({
   nome: z
     .string({ required_error: 'O nome é obrigatório.' })
@@ -11,10 +14,7 @@ export const pratoSchema = z.object({
     .number({ required_error: 'O preço é obrigatório.', invalid_type_error: 'O preço deve ser um número.' })
     .positive('O preço deve ser maior que zero.'),
   disponivel: z.boolean({ invalid_type_error: 'Disponível deve ser true ou false.' }).optional(),
-  categoriaId: z
-    .number({ required_error: 'A categoria é obrigatória.', invalid_type_error: 'A categoria deve ser um número.' })
-    .int()
-    .positive(),
+  categoriaId: objectId('A categoria é obrigatória e deve ser um identificador válido.'),
 })
 
 export const disponibilidadeSchema = z.object({
@@ -25,13 +25,13 @@ export const disponibilidadeSchema = z.object({
 })
 
 export const filtrosPratosSchema = z.object({
-  categoriaId: z.coerce.number({ invalid_type_error: 'categoriaId deve ser um número.' }).int().positive().optional(),
+  categoriaId: objectId('categoriaId deve ser um identificador válido.').optional(),
   busca: z.string().trim().optional(),
   disponivel: z
     .enum(['true', 'false'], { errorMap: () => ({ message: 'disponivel deve ser true ou false.' }) })
     .optional()
     .transform((v) => (v === undefined ? undefined : v === 'true')),
-    page: z.string().optional(),
-    limit: z.string().optional(),
-    sort: z.string().optional(),
-})  
+  page: z.string().optional(),
+  limit: z.string().optional(),
+  sort: z.string().optional(),
+})

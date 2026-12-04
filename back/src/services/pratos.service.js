@@ -3,10 +3,14 @@ import normalizar from '../utils/normalizar.js'
 import * as pratosModel from '../models/pratos.model.js'
 import * as categoriasModel from '../models/categorias.model.js'
 import aplicarOrdenacao from '../utils/applySort.js'
+
+const plain = (doc) => (doc?.toJSON ? doc.toJSON() : doc)
+
 // remove campos internos e anexa { id, nome } da categoria
-function formatar(prato, categoria) {
-  const { excluidoEm, ...resto } = prato
-  return { ...resto, categoria: categoria ? { id: categoria.id, nome: categoria.nome } : null }
+function formatar(doc, categoria) {
+  const { excluidoEm, ...resto } = plain(doc)
+  const cat = plain(categoria)
+  return { ...resto, categoria: cat ? { id: cat.id, nome: cat.nome } : null }
 }
 
 async function exigirCategoria(categoriaId) {
@@ -26,19 +30,25 @@ async function obterPrato(id) {
 }
 
 export async function listar({ categoriaId, busca, disponivel, page, limit, sort } = {}) {
-  const pagina = Number(page) || 1                       
-  const porPagina = Math.min(Number(limit) || 20, 100)   
-  const offset = (pagina - 1) * porPagina                
+  const pagina = Number(page) || 1
+  const porPagina = Math.min(Number(limit) || 20, 100)
+  const offset = (pagina - 1) * porPagina
 
-  const [pratos, categorias] = await Promise.all([pratosModel.listar(), categoriasModel.listar()])
+  const [pratosDocs, categoriasDocs] = await Promise.all([
+    pratosModel.listar(),
+    categoriasModel.listar(),
+  ])
+  const pratos = pratosDocs.map(plain)
+  const categorias = categoriasDocs.map(plain)
   const termo = busca ? normalizar(busca) : null
 
-  // 1) FILTRAR
   const filtrados = pratos
-    .filter((p) => categoriaId === undefined || p.categoriaId === categoriaId)
+    .filter((p) => categoriaId === undefined || String(p.categoriaId) === String(categoriaId))
     .filter((p) => disponivel === undefined || p.disponivel === disponivel)
     .filter((p) => !termo || normalizar(`${p.nome} ${p.descricao ?? ''}`).includes(termo))
-    .map((p) => formatar(p, categorias.find((c) => c.id === p.categoriaId)))
+    .map((p) => formatar(p, categorias.find((c) => String(c.id) === String(p.categoriaId))))
+
+  // restante (ordenar, paginar, meta) permanece igual
 
   // 2) ORDENAR
   const ordenados = aplicarOrdenacao(filtrados, sort)

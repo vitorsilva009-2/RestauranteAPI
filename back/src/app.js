@@ -12,6 +12,6 @@ app.use(cors())
 app.use(express.json())
 app.use('/api', routes)
 app.use(notFound)
-app.use(errorHandler) // sempre por último
-
+app.use(errorHandler) 
+app.get('/favicon.ico', (_req, res) => res.status(204).end())
 export default app
